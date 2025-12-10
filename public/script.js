@@ -79,11 +79,12 @@ function renderWatchlist(movies) {
     movies.forEach(movie => {
         const div = document.createElement('div');
         div.classList.add('movie', 'watchlist-item');
+        // ⭐ CHANGE: Used movie.id instead of movie._id
         div.innerHTML = `
             <h2>${movie.title}</h2>
             <p>Plot: ${movie.overview}</p>
             <p>Rating: ${movie.vote_average} / 10</p>
-            <button class="remove-from-watch" data-id="${movie._id}">Remove</button>
+            <button class="remove-from-watch" data-id="${movie.id}">Remove</button>
         `;
         watchlistContainer.appendChild(div);
     });

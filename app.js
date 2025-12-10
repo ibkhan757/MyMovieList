@@ -1,99 +1,85 @@
 const express = require("express");
 const path = require("path");
-const { MongoClient, ObjectId, ServerApiVersion } = require("mongodb");
+const { createClient } = require("@supabase/supabase-js");
 require("dotenv").config({ path: path.join(__dirname, "credentials", ".env") });
+
 const app = express();
 const router = express.Router();
 const PORT = 5050;
-const client = new MongoClient(process.env.MONGO_CONNECTION_STRING, {
-  serverApi: ServerApiVersion.v1,
-});
 
-let db, moviesCollection;
+// Initialize Supabase Client
+const supabase = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_KEY);
 
 app.use(express.static(path.join(__dirname, "public")));
 app.use(express.urlencoded({ extended: true }));
-app.use(express.json()); // Essential middleware for processing JSON request bodies
+app.use(express.json());
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "templates"));
 
-(async () => {
-  try {
-    await client.connect();
-    db = client.db(process.env.MONGO_DB_NAME);
-    moviesCollection = db.collection(process.env.MONGO_COLLECTION);
-    console.log("MongoDB connection successful!"); 
-
-    app.listen(PORT, () => {
-      console.log(`Server started at http://localhost:${PORT}`);
-      console.log("Type 'stop' to shut down the server");
-    });
-  } catch (error) {
-    console.error("Connection error:", error);
-  }
-})();
-
-process.stdin.setEncoding("utf8");
-process.stdin.on("data", (input) => {
-  if (input.trim() === "stop") {
-    console.log("Shutting down the server");
-    process.exit(0);
-  }
-});
-
-// ROUTE 1: Home Page (Server-side rendered)
+// ROUTE 1: Home Page
 app.get("/", (req, res) => {
   res.render("index");
 });
 
-// ⭐ ROUTE 2: About Page (Satisfies "3 Application Pages" requirement)
+// ROUTE 2: About Page
 app.get("/about", (req, res) => {
   res.render("about");
 });
 
-// ROUTE 3: Watchlist Page (Server-side rendered structure)
+// ROUTE 3: Watchlist Page
 router.get("/watchlist", (req, res) => {
-    // The movies will be loaded by fetch in the script.js file
     res.render("watchlist", { watchlist: [] }); 
 });
 
-// ROUTE 4: API Endpoint - Returns the watchlist data as JSON (Used by fetchWatchlist())
+// ROUTE 4: API - Get Watchlist (Supabase Version)
 router.get("/api/watchlist", async (req, res) => {
   try {
-    const movies = await moviesCollection.find({}).toArray();
-    res.json({ watchlist: movies }); 
+    const { data, error } = await supabase
+      .from('watchlist')
+      .select('*')
+      .order('created_at', { ascending: false });
+
+    if (error) throw error;
+    res.json({ watchlist: data }); 
   } catch (err) {
+    console.error(err);
     res.status(500).json({ error: "Loading Error" }); 
   }
 });
 
 app.use("/", router);
 
+// ROUTE 5: Add Movie (Supabase Version)
 router.post("/add-movie", async (req, res) => {
   const { title, overview, vote_average, backdrop_path } = req.body;
   
-  // Cleaned up diagnostic logging for final submission
   if (!title || !overview) {
       return res.status(400).json({ success: false, error: "Missing movie data." });
   }
 
   try {
-    await moviesCollection.insertOne({
-      title,
-      overview,
-      vote_average,
-      backdrop_path,
-    });
+    const { error } = await supabase
+      .from('watchlist')
+      .insert({ title, overview, vote_average, backdrop_path });
+
+    if (error) throw error;
     res.json({ success: true });
   } catch (err) {
-    console.error('DB Insertion Error:', err); 
+    console.error('Supabase Insertion Error:', err); 
     res.status(500).json({ success: false });
   }
 });
 
+// ROUTE 6: Clear All (Supabase Version)
 router.post("/clear-all-movies", async (req, res) => {
   try {
-    await moviesCollection.deleteMany({});
+    // Delete all rows where id is not 0 (effectively all rows)
+    const { error } = await supabase
+      .from('watchlist')
+      .delete()
+      .neq('id', 0); 
+
+    if (error) throw error;
     res.json({ success: true });
   } catch (err) {
     console.error(err);
@@ -101,12 +87,23 @@ router.post("/clear-all-movies", async (req, res) => {
   }
 });
 
+// ROUTE 7: Remove Movie (Supabase Version)
 router.post("/remove-movie/:id", async (req, res) => {
   try {
-    await moviesCollection.deleteOne({ _id: new ObjectId(req.params.id) });
+    const { error } = await supabase
+      .from('watchlist')
+      .delete()
+      .eq('id', req.params.id);
+
+    if (error) throw error;
     res.json({ success: true });
   } catch (err) {
     console.error(err);
     res.status(500).json({ success: false, error: "Remove Error" });
   }
+});
+
+app.listen(PORT, () => {
+  console.log(`Server started at http://localhost:${PORT}`);
+  console.log("Type 'stop' to shut down the server");
 });
