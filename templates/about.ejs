@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About MovieVault</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div id="wlpage"> <h1 class="title">MyMovieList</h1>
+      <br />
+      <h1>About the Project</h1>
+      
+      <div class="movie" style="max-width: 800px; margin: 0 auto; text-align: left;">
+        <h2>Project Description</h2>
+        <p>
+            MovieVault is a web application designed for the INST377 Group Project. 
+            It allows users to search for movies by genre, view their ratings visualized on a chart, 
+            and save their favorites to a persistent watchlist.
+        </p>
+
+        <h2>Credits</h2>
+        <p><strong>Developer:</strong> Your Name / Group Members</p>
+        <p><strong>Course:</strong> INST 377 - University of Maryland</p>
+        
+        <h2>Target Browsers</h2>
+        <ul>
+            <li>Google Chrome (Desktop & Mobile)</li>
+            <li>Mozilla Firefox</li>
+            <li>Safari</li>
+        </ul>
+
+        <h2>APIs Used</h2>
+        <ul>
+            <li><strong>TMDB / RapidAPI:</strong> For movie data searching.</li>
+            <li><strong>Internal API:</strong> For managing the MongoDB watchlist.</li>
+        </ul>
+      </div>
+
+      <br />
+      <div style="display: flex; gap: 10px; justify-content: center;">
+          <a href="/"><button>Home</button></a>
+          <a href="/watchlist"><button id="wlButton">Watchlist</button></a>
+      </div>
+    </div>
+  </body>
+</html>

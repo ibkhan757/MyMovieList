@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Movie Genre Search</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/style.css" />
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  </head>
+  <body>
+    <div id="indexSearch">
+      <h1 class="title">MyMovieList</h1>
+      <br />
+      <h1>Choose a Genre</h1>
+      <form id="genreForm">
+        <select id="genreSelect">
+          <option value="28">Action</option>
+          <option value="12">Adventure</option>
+          <option value="16">Animation</option>
+          <option value="35">Comedy</option>
+          <option value="80">Crime</option>
+          <option value="99">Documentary</option>
+          <option value="18">Drama</option>
+          <option value="10751">Family</option>
+          <option value="14">Fantasy</option>
+          <option value="36">History</option>
+          <option value="27">Horror</option>
+          <option value="10402">Music</option>
+          <option value="9648">Mystery</option>
+          <option value="10749">Romance</option>
+          <option value="878">Science Fiction</option>
+          <option value="10770">TV Movie</option>
+          <option value="53">Thriller</option>
+          <option value="10752">War</option>
+          <option value="37">Western</option>
+        </select>
+        <button type="submit">Search Movies</button>
+      </form>
+
+      <div style="margin-top: 20px;">
+          <a href="/watchlist"><button id="wlButton">Watchlist</button></a>
+          <a href="/about"><button style="background-color: #555;">About</button></a>
+      </div>
+    </div>
+    <br />
+    
+    <div id="chartContainer" style="width: 80%; margin: 20px auto;">
+        <h2>Movie Rating Visualization</h2>
+        <canvas id="ratingChart"></canvas>
+    </div>
+
+    <div class="swiper mySwiper" style="width: 90%; margin: auto;">
+        <div class="swiper-wrapper" id="movies">
+            </div>
+        <div class="swiper-pagination"></div>
+        <div class="swiper-button-next"></div>
+        <div class="swiper-button-prev"></div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    
+    <script src="/script.js"></script>
+  </body>
+</html>

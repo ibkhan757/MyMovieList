@@ -1,0 +1,92 @@
+body {
+  font-family: "Montserrat", sans-serif;
+  background-color: #121212;
+  color: white;
+  font-size: 16px;
+  margin: 0;
+  padding: 20px;
+}
+
+.title {
+  text-align: center;
+  color: goldenrod;
+  font-size: 6rem;
+}
+
+h1 {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+#removeButton {
+  background-color: red;
+}
+
+#clearButton {
+  background-color: goldenrod;
+}
+
+form {
+  margin-bottom: 2rem;
+}
+
+#wlpage {
+  align-items: center;
+  text-align: center;
+  justify-content: center;
+  justify-items: center;
+}
+
+select,
+button {
+  font-size: 1rem;
+  padding: 0.5rem;
+  margin-right: 0.5rem;
+  border: none;
+  border-radius: 5px;
+}
+
+button {
+  background-color: green;
+  color: white;
+  cursor: pointer;
+}
+
+#wlButton {
+  background-color: indigo;
+}
+
+button:hover {
+  background-color: darkgreen;
+}
+
+.movie-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.movie {
+  background-color: #1e1e1e;
+  border-radius: 10px;
+  padding: 15px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+}
+
+img {
+  border-radius: 5px;
+  max-width: 100%;
+}
+
+#indexSearch {
+  text-align: center;
+}
+
+#returnButton {
+  color: green;
+}
+
+.add-to-watch:hover {
+  background-color: darkgreen;
+}
