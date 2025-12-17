@@ -1,5 +1,7 @@
 # MovieVault
 
+# Deployment Link : https://my-movie-list-snowy.vercel.app/
+
 **Course:** INST 377
 
 ## 📖 Description
